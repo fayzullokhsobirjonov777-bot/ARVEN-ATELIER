@@ -1,6 +1,6 @@
 # ARVEN Atelier — Toshkent
 
-Elit kiyim do'koni uchun bir sahifali, animatsiyali sayt (namunaviy loyiha).
+Elit kiyim do'koni uchun animatsiyali sayt (namunaviy loyiha). React 19 va Vite asosida.
 
 ## Ichida nimalar bor
 
@@ -14,18 +14,37 @@ Elit kiyim do'koni uchun bir sahifali, animatsiyali sayt (namunaviy loyiha).
 
 ## Ishga tushirish
 
-Hech qanday build kerak emas — bu oddiy HTML, CSS va JavaScript. Rang tanlash rasmlarni canvas orqali o'qigani uchun saytni lokal server orqali oching:
+Node.js 18 yoki undan yangisi kerak.
 
 ```powershell
-python -m http.server 5317
+npm install
 ```
 
-So'ng brauzerda `http://localhost:5317` manzilini oching.
+```powershell
+npm run dev
+```
+
+So'ng brauzerda `http://localhost:5173` manzilini oching.
+
+Tayyor (production) versiyani yig'ish uchun `npm run build` — natija `dist/` papkasiga tushadi va istalgan statik hostingga qo'yiladi.
 
 ## Tuzilishi
 
-- `index.html` — butun sayt (uslublar va skriptlar shu faylning ichida)
-- `img/` — mahsulot va bo'lim rasmlari
-- `vid/` — bosh qism videolari
+```
+src/
+  main.jsx                 — kirish nuqtasi
+  App.jsx                  — bo'limlar tartibi va umumiy scroll effektlari
+  context/ShopContext.jsx  — savatcha, sevimlilar, filtr, oynalar va bildirishnomalar holati
+  data/                    — mahsulotlar, materiallar, o'lcham jadvallari
+  lib/
+    color.js               — rasmni tanlangan rangga bo'yash (canvas)
+    motion.js              — umumiy rAF sikli va ekranga kirganda paydo bo'lish
+    utils.js               — narx formati, localStorage va yordamchi funksiyalar
+  components/              — Hero, Shop, Materials, ShoeAnatomy, Sizes, Lookbook, Overlays va boshqalar
+  styles/global.css        — barcha uslublar
+public/
+  img/                     — mahsulot va bo'lim rasmlari
+  vid/                     — bosh qism videolari
+```
 
 Mahsulotlar, narxlar va manzil namuna sifatida berilgan. To'lov tizimi ulanmagan.

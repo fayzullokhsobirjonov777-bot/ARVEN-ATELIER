@@ -1,5 +1,4 @@
-# sahifada ishlatilmaydigan rasm
-img/a-watch2.jpg
-
+node_modules/
+dist/
 .DS_Store
 Thumbs.db
